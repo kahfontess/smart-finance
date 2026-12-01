@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <title>
+            Smart Finance | Análise de séries temporais
+        </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="static/css/style.css">
+        <link rel="shortcut icon" href="static/images/logo.svg" type="image/svg+xml">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        
+<input type="checkbox" id="light" class="analysis-theme" aria-label="Alternar tema claro">
+<label class="light-mode-toggler" for="light" title="Alternar tema"><div></div></label>
+<div class="page2 analysis-page">
+  <header class="analysis-header">
+    <a class="analysis-brand" href="./index.html">Smart Finance</a>
+    <nav aria-label="Navegação da análise">
+      <a href="#metodo">Metodologia</a>
+      
+    </nav>
+  </header>
+  <main class="analysis-main">
+    <p class="analysis-kicker">PROJETO ACADÊMICO · DADOS & MACHINE LEARNING</p>
+    <h1>Dados, modelos e um olhar para o próximo dia.</h1>
+    <p class="analysis-lead">Experimentos de previsão com validação temporal e comparação com uma referência simples.</p>
+    <aside class="analysis-notice"><strong>Demonstração com dados sintéticos.</strong> Os valores abaixo são artificiais e reproduzíveis, sem cotações em tempo real. Esta página não coleta contas ou senhas.</aside>
+    <label class="analysis-filter" for="symbol-filter">Filtrar ativo <select id="symbol-filter"><option value="all">Todos os ativos</option><option value="BNB">BNB</option><option value="BTC">BTC</option><option value="ETH">ETH</option></select></label>
+    <div class="analysis-grid" aria-live="polite">
+      
+      <article class="analysis-card" data-symbol="BNB">
+        <div class="analysis-card-top"><h2>BNB / BRL</h2><span>Amostra sintética</span></div>
+        <dl>
+          <div><dt>Último fechamento da série</dt><dd>R$ 2060,39</dd></div>
+          <div><dt>Estimativa experimental para 29/06/2024</dt><dd>R$ 2053,84</dd></div>
+          <div><dt>Variação estimada</dt><dd>-0,32%</dd></div>
+          <div><dt>Erro médio no conjunto de teste</dt><dd>R$ 121,02</dd></div>
+          <div><dt>Erro da referência (último fechamento)</dt><dd>R$ 19,80</dd></div>
+        </dl>
+        <p class="analysis-source">Dados sintéticos reproduzíveis<br>Última observação: 28/06/2024<br>Treino: 131 observações · Teste: 44</p>
+        <details><summary>Resultados por modelo</summary><ul><li>Linear regression: MAE R$ 20,41 · R² 0,787</li><li>Random forest: MAE R$ 178,57 · R² -10,869</li><li>Gradient boosting: MAE R$ 181,97 · R² -11,329</li></ul></details>
+      </article>
+      
+      <article class="analysis-card" data-symbol="BTC">
+        <div class="analysis-card-top"><h2>BTC / BRL</h2><span>Amostra sintética</span></div>
+        <dl>
+          <div><dt>Último fechamento da série</dt><dd>R$ 96791,34</dd></div>
+          <div><dt>Estimativa experimental para 29/06/2024</dt><dd>R$ 97041,22</dd></div>
+          <div><dt>Variação estimada</dt><dd>0,26%</dd></div>
+          <div><dt>Erro médio no conjunto de teste</dt><dd>R$ 935,77</dd></div>
+          <div><dt>Erro da referência (último fechamento)</dt><dd>R$ 931,58</dd></div>
+        </dl>
+        <p class="analysis-source">Dados sintéticos reproduzíveis<br>Última observação: 28/06/2024<br>Treino: 131 observações · Teste: 44</p>
+        <details><summary>Resultados por modelo</summary><ul><li>Linear regression: MAE R$ 953,11 · R² 0,515</li><li>Random forest: MAE R$ 1007,64 · R² 0,456</li><li>Gradient boosting: MAE R$ 1005,37 · R² 0,459</li></ul></details>
+      </article>
+      
+      <article class="analysis-card" data-symbol="ETH">
+        <div class="analysis-card-top"><h2>ETH / BRL</h2><span>Amostra sintética</span></div>
+        <dl>
+          <div><dt>Último fechamento da série</dt><dd>R$ 6879,53</dd></div>
+          <div><dt>Estimativa experimental para 29/06/2024</dt><dd>R$ 6854,05</dd></div>
+          <div><dt>Variação estimada</dt><dd>-0,37%</dd></div>
+          <div><dt>Erro médio no conjunto de teste</dt><dd>R$ 86,08</dd></div>
+          <div><dt>Erro da referência (último fechamento)</dt><dd>R$ 75,61</dd></div>
+        </dl>
+        <p class="analysis-source">Dados sintéticos reproduzíveis<br>Última observação: 28/06/2024<br>Treino: 131 observações · Teste: 44</p>
+        <details><summary>Resultados por modelo</summary><ul><li>Linear regression: MAE R$ 75,76 · R² 0,435</li><li>Random forest: MAE R$ 105,51 · R² -0,033</li><li>Gradient boosting: MAE R$ 91,64 · R² 0,125</li></ul></details>
+      </article>
+      
+    </div>
+    <section id="metodo" class="analysis-method">
+      <h2>Como ler esta análise</h2>
+      <p>O objetivo é estimar o fechamento do próximo dia usando observações disponíveis até o fechamento atual. A comparação usa regressão linear, random forest e gradient boosting.</p>
+      <p>O treino vem antes do teste na linha do tempo, com um intervalo de um dia entre os conjuntos. Os parâmetros são escolhidos apenas em divisões temporais do treino. MAE mede o erro na moeda da série; R² pode ser negativo. Nenhuma dessas medidas é uma probabilidade de lucro.</p>
+      <p>A referência prevê que o próximo fechamento será igual ao último. Um modelo pode ter desempenho pior que essa referência. Resultados com dados sintéticos demonstram o funcionamento do projeto, sem comprovar desempenho em mercado real.</p>
+      <p>As estimativas são acadêmicas e não constituem recomendações de compra ou venda.</p>
+    </section>
+  </main>
+</div>
+<script src="static/js/demo.js" defer></script>
+
+    </body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Smart Finance
+{% endblock %}
+
+{% block content %}
+<input type="checkbox" id="light">
+<label class="light-mode-toggler" for="light">
+    <div></div>
+</label>
+<div class="page">
+    <header>
+        <!-- Parte da página que contém o header -->
+        <div class="header">
+            <img src="{% static 'images/logo.svg' %}" alt="logo do site" />
+            <div class="name">Smart Finance</div>
+            <nav id="navi">
+                <ul>
+                    <li><a href="{% url 'crypto:demo' %}">Demonstração</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- Parte abaixo do header que contém os textos da página e os botões de entrar e cadastro -->
+        <div class="box">
+            <h1>Explore dados e modelos</h1>
+            <p id="p-index">
+                Um projeto acadêmico de análise de séries temporais e machine learning.
+                Experimente a demonstração com dados sintéticos ou acesse sua conta local.
+            </p>
+            <div class="button">
+                <a href="{% url 'crypto:login' %}">
+                    <button class="blue_b" type="button">Entrar</button>
+                </a>
+                <a href="{% url 'crypto:create_account' %}">
+                    <button class="white_b" type="button">Cadastrar</button>
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- Parte lateral direita da página, com os 2 quadrados, branco e preto -->
+    <div class="square">
+        <ul>
+            <li class="black"></li>
+            <li class="white"></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

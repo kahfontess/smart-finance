@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Smart Finance - login
+{% endblock %}
+
+{% block content %}
+<input type="checkbox" id="light">
+<label class="light-mode-toggler" for="light">
+    <div></div>
+</label>
+<div class="page2">
+    <header>
+        <div class="header2">
+            <img src="{% static 'images/logo.svg' %}" alt="logo do site" />
+            <div class="name">Smart Finance</div>
+        </div>
+    </header>
+    <form id="my-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <fieldset>
+            <div class="fieldset-wrapper">
+                <legend>Entrar</legend>
+                <div class="input-wrapper">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" required value="{{ email }}">
+                </div>
+                <div class="input-wrapper">
+                    <label for="password">Senha</label>
+                    <input type="password" name="password" id="password" required minlength="8">
+                </div>
+                {% if error %}
+                    <p>{{ error }}</p>
+                {% endif %}
+                <div class="input-wrapper">
+                    <div class="buttons-login">
+                        <button class="blue_b" type="submit">Entrar</button>
+                        <a href="{% url 'crypto:index' %}">
+                            <button class="white_b" type="button">Voltar</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-layout">
+                <input class="checkbox" type="checkbox" name="remember" id="checkbox">
+                <label for="checkbox">Lembre-se de mim?</label>
+            </div>
+        </fieldset>
+    </form>
+</div>
+{% endblock %}

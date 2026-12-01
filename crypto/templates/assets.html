@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Smart Finance | Análise de séries temporais{% endblock %}
+{% block content %}
+<input type="checkbox" id="light" class="analysis-theme" aria-label="Alternar tema claro">
+<label class="light-mode-toggler" for="light" title="Alternar tema"><div></div></label>
+<div class="page2 analysis-page">
+  <header class="analysis-header">
+    <a class="analysis-brand" href="{% if static_export %}./index.html{% else %}{% url 'crypto:index' %}{% endif %}">Smart Finance</a>
+    <nav aria-label="Navegação da análise">
+      <a href="#metodo">Metodologia</a>
+      {% if request.user.is_authenticated %}<form action="{% url 'crypto:logout' %}" method="post">{% csrf_token %}<button type="submit">Sair</button></form>{% elif not static_export %}<a href="{% url 'crypto:login' %}">Entrar</a>{% endif %}
+    </nav>
+  </header>
+  <main class="analysis-main">
+    <p class="analysis-kicker">PROJETO ACADÊMICO · DADOS & MACHINE LEARNING</p>
+    <h1>Dados, modelos e um olhar para o próximo dia.</h1>
+    <p class="analysis-lead">Experimentos de previsão com validação temporal e comparação com uma referência simples.</p>
+    {% if public_demo or static_export %}<aside class="analysis-notice"><strong>Demonstração com dados sintéticos.</strong> Os valores abaixo são artificiais e reproduzíveis, sem cotações em tempo real. Esta página não coleta contas ou senhas.</aside>{% endif %}
+    <label class="analysis-filter" for="symbol-filter">Filtrar ativo <select id="symbol-filter"><option value="all">Todos os ativos</option>{% for item in analyses %}<option value="{{ item.symbol }}">{{ item.symbol }}</option>{% endfor %}</select></label>
+    <div class="analysis-grid" aria-live="polite">
+      {% for item in analyses %}
+      <article class="analysis-card" data-symbol="{{ item.symbol }}">
+        <div class="analysis-card-top"><h2>{{ item.symbol }} / {{ item.currency }}</h2><span>{% if item.is_synthetic %}Amostra sintética{% else %}Dados importados{% endif %}</span></div>
+        <dl>
+          <div><dt>Último fechamento da série</dt><dd>R$ {{ item.last_close|floatformat:2 }}</dd></div>
+          <div><dt>Estimativa experimental para {{ item.forecast_date|date:'d/m/Y' }}</dt><dd>R$ {{ item.forecast|floatformat:2 }}</dd></div>
+          <div><dt>Variação estimada</dt><dd>{{ item.estimated_change|floatformat:2 }}%</dd></div>
+          <div><dt>Erro médio no conjunto de teste</dt><dd>R$ {{ item.metrics.ensemble_mae|floatformat:2 }}</dd></div>
+          <div><dt>Erro da referência (último fechamento)</dt><dd>R$ {{ item.metrics.baseline_mae|floatformat:2 }}</dd></div>
+        </dl>
+        <p class="analysis-source">{{ item.source }}<br>Última observação: {{ item.observation_date|date:'d/m/Y' }}<br>Treino: {{ item.metrics.train_rows }} observações · Teste: {{ item.metrics.test_rows }}</p>
+        <details><summary>Resultados por modelo</summary><ul>{% for name, metrics in item.metrics.models.items %}<li>{{ name }}: MAE R$ {{ metrics.mae|floatformat:2 }} · R² {{ metrics.r2|floatformat:3 }}</li>{% endfor %}</ul></details>
+      </article>
+      {% empty %}<p class="analysis-empty">Ainda não há análises disponíveis. As análises aparecerão aqui depois do processamento da série.</p>{% endfor %}
+    </div>
+    <section id="metodo" class="analysis-method">
+      <h2>Como ler esta análise</h2>
+      <p>O objetivo é estimar o fechamento do próximo dia usando observações disponíveis até o fechamento atual. A comparação usa regressão linear, random forest e gradient boosting.</p>
+      <p>O treino vem antes do teste na linha do tempo, com um intervalo de um dia entre os conjuntos. Os parâmetros são escolhidos apenas em divisões temporais do treino. MAE mede o erro na moeda da série; R² pode ser negativo. Nenhuma dessas medidas é uma probabilidade de lucro.</p>
+      <p>A referência prevê que o próximo fechamento será igual ao último. Um modelo pode ter desempenho pior que essa referência. Resultados com dados sintéticos demonstram o funcionamento do projeto, sem comprovar desempenho em mercado real.</p>
+      <p>As estimativas são acadêmicas e não constituem recomendações de compra ou venda.</p>
+    </section>
+  </main>
+</div>
+<script src="{% if static_export %}static/js/demo.js{% else %}{% static 'js/demo.js' %}{% endif %}" defer></script>
+{% endblock %}
